@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Static Blog System | Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #4cc9f0;
+            --danger-color: #f72585;
+            --success-color: #4ade80;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gray-color: #6c757d;
+            --light-gray: #e9ecef;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #f5f7ff;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-link.active {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+
+        /* Main Content */
+        main {
+            min-height: calc(100vh - 180px);
+            padding: 40px 0;
+        }
+
+        /* Blog List Page */
+        .page-title {
+            margin-bottom: 30px;
+            color: var(--secondary-color);
+            font-size: 2.2rem;
+        }
+
+        .search-filter-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 40px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .search-box {
+            margin-bottom: 25px;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+            display: flex;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .search-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .search-btn:disabled {
+            background-color: var(--gray-color);
+            cursor: not-allowed;
+        }
+
+        .filter-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-label {
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .filter-select {
+            padding: 12px 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            background-color: white;
+            transition: var(--transition);
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .filter-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .filter-btn {
+            padding: 12px 25px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover {
+            background-color: #3ab8d8;
+        }
+
+        .filter-btn:disabled {
+            background-color: var(--gray-color);
+            cursor: not-allowed;
+        }
+
+        .clear-filters-btn {
+            padding: 12px 25px;
+            background-color: var(--light-gray);
+            color: var(--dark-color);
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .clear-filters-btn:hover {
+            background-color: #d1d5db;
+        }
+
+        /* Blog Posts Grid */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .post-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .post-card.hidden {
+            display: none;
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .post-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .post-content {
+            padding: 25px;
+        }
+
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+
+        .post-author {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .post-date {
+            font-style: italic;
+        }
+
+        .post-category {
+            display: inline-block;
+            background-color: var(--light-gray);
+            color: var(--dark-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .post-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .post-excerpt {
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        .post-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .post-tag {
+            background-color: #e7edff;
+            color: var(--primary-color);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .read-more-btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+        }
+
+        .read-more-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .read-more-btn:disabled {
+            background-color: var(--gray-color);
+            cursor: not-allowed;
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            grid-column: 1 / -1;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .no-results-icon {
+            font-size: 3rem;
+            color: var(--gray-color);
+            margin-bottom: 20px;
+        }
+
+        .no-results-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .no-results-text {
+            color: var(--gray-color);
+            margin-bottom: 25px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .reset-filters-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .reset-filters-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Post Detail Page */
+        .post-detail {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .post-detail-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .post-detail-content {
+            padding: 40px;
+        }
+
+        .post-detail-header {
+            margin-bottom: 30px;
+        }
+
+        .post-detail-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            line-height: 1.3;
+        }
+
+        .post-detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+            color: var(--gray-color);
+        }
+
+        .post-detail-body {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .post-detail-body p {
+            margin-bottom: 20px;
+        }
+
+        .back-to-blog-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--light-gray);
+            color: var(--dark-color);
+            padding: 12px 25px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 40px;
+            transition: var(--transition);
+        }
+
+        .back-to-blog-btn:hover {
+            background-color: #d1d5db;
+        }
+
+        /* Comments Section */
+        .comments-section {
+            margin-top: 60px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .comments-title {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--secondary-color);
+        }
+
+        .comment-form {
+            background-color: #f8f9fe;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .submit-btn {
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .submit-btn:disabled {
+            background-color: var(--gray-color);
+            cursor: not-allowed;
+        }
+
+        .comments-list {
+            margin-bottom: 40px;
+        }
+
+        .comment {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .comment-date {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+
+        .comment-body {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .comment-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .delete-comment-btn {
+            background-color: transparent;
+            color: var(--danger-color);
+            border: 1px solid var(--danger-color);
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .delete-comment-btn:hover {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .no-comments {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #f8f9fe;
+            border-radius: var(--border-radius);
+            color: var(--gray-color);
+        }
+
+        /* Messages */
+        .message {
+            padding: 15px 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-success {
+            background-color: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid var(--success-color);
+        }
+
+        .message-error {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid var(--danger-color);
+        }
+
+        .message-warning {
+            background-color: #fef3c7;
+            color: #92400e;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .message-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-text {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .posts-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .post-detail-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 15px;
+                width: 100%;
+                display: none;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+            
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .post-detail-content {
+                padding: 25px;
+            }
+            
+            .post-detail-title {
+                font-size: 1.8rem;
+            }
+            
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .filter-actions {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .post-detail-image {
+                height: 250px;
+            }
+            
+            .post-detail-meta {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">Static<span>Blog</span></a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="#" class="nav-link" id="categoriesLink">Categories</a>
+                <a href="#" class="nav-link" id="aboutLink">About</a>
+                <a href="#" class="nav-link" id="contactLink">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content (Dynamic) -->
+    <main id="mainContent">
+        <!-- Blog List Page (Default) -->
+        <div class="container" id="blogListPage">
+            <h1 class="page-title">Latest Blog Posts</h1>
+            
+            <!-- Search & Filter Section -->
+            <div class="search-filter-container">
+                <div class="search-box">
+                    <div class="search-input-wrapper">
+                        <input type="text" class="search-input" id="searchInput" placeholder="Search posts by title or content...">
+                        <button class="search-btn" id="searchBtn">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="filter-section">
+                    <div class="filter-group">
+                        <label class="filter-label">Filter by Category</label>
+                        <select class="filter-select" id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <!-- Categories will be populated by JavaScript -->
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Filter by Tag</label>
+                        <select class="filter-select" id="tagFilter">
+                            <option value="">All Tags</option>
+                            <!-- Tags will be populated by JavaScript -->
+                        </select>
+                    </div>
+                    
+                    <div class="filter-actions">
+                        <button class="filter-btn" id="applyFiltersBtn">
+                            <i class="fas fa-filter"></i> Apply Filters
+                        </button>
+                        <button class="clear-filters-btn" id="clearFiltersBtn">
+                            <i class="fas fa-times"></i> Clear Filters
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Blog Posts Grid -->
+            <div class="posts-grid" id="postsGrid">
+                <!-- Posts will be populated by JavaScript -->
+            </div>
+            
+            <!-- Messages Container -->
+            <div id="messagesContainer"></div>
+        </div>
+        
+        <!-- Single Post Page (Hidden by default) -->
+        <div class="container" id="postDetailPage" style="display: none;">
+            <a href="index.html" class="back-to-blog-btn" id="backToBlogBtn">
+                <i class="fas fa-arrow-left"></i> Back to Blog
+            </a>
+            
+            <div class="post-detail" id="postDetail">
+                <!-- Post content will be loaded dynamically -->
+            </div>
+            
+            <!-- Comments Section -->
+            <div class="comments-section" id="commentsSection">
+                <h2 class="comments-title">Comments</h2>
+                
+                <!-- Comment Form -->
+                <div class="comment-form">
+                    <h3>Add a Comment</h3>
+                    <form id="commentForm">
+                        <div class="form-group">
+                            <label class="form-label" for="commentName">Name *</label>
+                            <input type="text" class="form-input" id="commentName" placeholder="Enter your name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="commentEmail">Email (optional)</label>
+                            <input type="email" class="form-input" id="commentEmail" placeholder="Enter your email">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="commentText">Comment *</label>
+                            <textarea class="form-textarea" id="commentText" placeholder="Write your comment here..." required></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="submit-btn" id="submitCommentBtn">
+                                <i class="fas fa-paper-plane"></i> Submit Comment
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Comments List -->
+                <div class="comments-list" id="commentsList">
+                    <!-- Comments will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <a href="index.html" class="footer-logo">StaticBlog</a>
+            <p class="footer-text">© 2023 Static Blog System. All content is stored locally in your browser.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Blog System Application
+        const blogApp = {
+            // Application state
+            state: {
+                posts: [],
+                filteredPosts: [],
+                categories: [],
+                tags: [],
+                currentPostId: null,
+                searchQuery: '',
+                selectedCategory: '',
+                selectedTag: '',
+                comments: JSON.parse(localStorage.getItem('blogComments')) || []
+            },
+            
+            // DOM Elements
+            elements: {
+                blogListPage: document.getElementById('blogListPage'),
+                postDetailPage: document.getElementById('postDetailPage'),
+                postsGrid: document.getElementById('postsGrid'),
+                postDetail: document.getElementById('postDetail'),
+                commentsSection: document.getElementById('commentsSection'),
+                commentsList: document.getElementById('commentsList'),
+                searchInput: document.getElementById('searchInput'),
+                searchBtn: document.getElementById('searchBtn'),
+                categoryFilter: document.getElementById('categoryFilter'),
+                tagFilter: document.getElementById('tagFilter'),
+                applyFiltersBtn: document.getElementById('applyFiltersBtn'),
+                clearFiltersBtn: document.getElementById('clearFiltersBtn'),
+                backToBlogBtn: document.getElementById('backToBlogBtn'),
+                commentForm: document.getElementById('commentForm'),
+                commentName: document.getElementById('commentName'),
+                commentEmail: document.getElementById('commentEmail'),
+                commentText: document.getElementById('commentText'),
+                submitCommentBtn: document.getElementById('submitCommentBtn'),
+                messagesContainer: document.getElementById('messagesContainer'),
+                mobileMenuBtn: document.getElementById('mobileMenuBtn'),
+                navLinks: document.getElementById('navLinks')
+            },
+            
+            // Blog posts data (simulating a JSON database)
+            postsData: [
+                {
+                    id: 1,
+                    title: "Getting Started with Static Site Generation",
+                    excerpt: "Learn how to create fast, secure, and scalable websites using static site generators and modern JavaScript.",
+                    content: `
+                        <p>Static site generation has become increasingly popular in recent years, and for good reason. Unlike traditional dynamic websites that generate pages on-the-fly, static sites pre-build all pages during deployment, resulting in incredibly fast load times and improved security.</p>
+                        
+                        <h3>Why Choose Static Sites?</h3>
+                        <p>Static websites offer several advantages over their dynamic counterparts:</p>
+                        <ul>
+                            <li><strong>Performance:</strong> With no database queries or server-side processing, static sites load almost instantly.</li>
+                            <li><strong>Security:</strong> No server-side execution means fewer vulnerabilities to exploit.</li>
+                            <li><strong>Scalability:</strong> Static files can be served from CDNs worldwide with minimal cost.</li>
+                            <li><strong>Reliability:</strong> Fewer moving parts means fewer potential points of failure.</li>
+                        </ul>
+                        
+                        <h3>Popular Static Site Generators</h3>
+                        <p>Several excellent static site generators are available today:</p>
+                        <ol>
+                            <li><strong>Jekyll:</strong> One of the first popular static site generators, built with Ruby.</li>
+                            <li><strong>Hugo:</strong> Extremely fast generator written in Go with excellent documentation.</li>
+                            <li><strong>Gatsby:</strong> React-based framework that creates blazing fast websites.</li>
+                            <li><strong>Eleventy (11ty):</strong> Simple yet powerful JavaScript-based static site generator.</li>
+                            <li><strong>Next.js:</strong> While capable of SSR, it also offers excellent static generation capabilities.</li>
+                        </ol>
+                        
+                        <p>Choosing the right static site generator depends on your specific needs, technical expertise, and project requirements. For beginners, Eleventy or Jekyll might be good starting points, while React developers might prefer Gatsby or Next.js.</p>
+                        
+                        <h3>Getting Started</h3>
+                        <p>To get started with static site generation, choose a generator that matches your skills and needs, follow their documentation to set up your first project, and start building. Most generators have extensive plugin ecosystems and templates to help you get started quickly.</p>
+                    `,
+                    featuredImage: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                    publishDate: "2023-10-15",
+                    author: "Sarah Johnson",
+                    category: "Web Development",
+                    tags: ["Static Sites", "JavaScript", "Web Performance", "Tutorial"]
+                },
+                {
+                    id: 2,
+                    title: "The Future of AI in Web Development",
+                    excerpt: "Exploring how artificial intelligence is revolutionizing the way we build and interact with websites.",
+                    content: `
+                        <p>Artificial Intelligence is no longer a futuristic concept—it's here and transforming web development in profound ways. From automated code generation to intelligent user interfaces, AI is changing how developers work and how users interact with websites.</p>
+                        
+                        <h3>AI-Powered Development Tools</h3>
+                        <p>Several AI tools are already helping developers write better code faster:</p>
+                        <ul>
+                            <li><strong>GitHub Copilot:</strong> An AI pair programmer that suggests code completions based on context.</li>
+                            <li><strong>TabNine:</strong> AI-powered code completion that works across multiple programming languages.</li>
+                            <li><strong>Amazon CodeWhisperer:</strong> Generates code suggestions in real-time based on comments and existing code.</li>
+                        </ul>
+                        
+                        <h3>AI in User Experience</h3>
+                        <p>Beyond development tools, AI is enhancing user experiences:</p>
+                        <ul>
+                            <li><strong>Personalization:</strong> AI algorithms can analyze user behavior to deliver personalized content.</li>
+                            <li><strong>Chatbots:</strong> Intelligent chatbots provide instant customer support and guidance.</li>
+                            <li><strong>Accessibility:</strong> AI can automatically generate alt text for images and improve site accessibility.</li>
+                            <li><strong>Content Generation:</strong> AI tools can help create and optimize website content.</li>
+                        </ul>
+                        
+                        <h3>Challenges and Considerations</h3>
+                        <p>While AI offers tremendous potential, there are important considerations:</p>
+                        <ul>
+                            <li><strong>Ethics:</strong> AI systems must be developed and deployed responsibly.</li>
+                            <li><strong>Bias:</strong> AI models can inherit biases from their training data.</li>
+                            <li><strong>Job Impact:</strong> While AI will automate some tasks, it will also create new opportunities.</li>
+                            <li><strong>Technical Debt:</strong> Over-reliance on AI-generated code without understanding can lead to maintenance challenges.</li>
+                        </ul>
+                        
+                        <p>The future of AI in web development is bright, but it requires thoughtful implementation and ongoing learning. Developers who embrace AI tools while maintaining their core programming skills will be well-positioned for the future.</p>
+                    `,
+                    featuredImage: "https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                    publishDate: "2023-10-10",
+                    author: "Michael Chen",
+                    category: "Artificial Intelligence",
+                    tags: ["AI", "Future Tech", "Web Development", "Machine Learning"]
+                },
+                {
+                    id: 3,
+                    title: "Mastering CSS Grid and Flexbox",
+                    excerpt: "A comprehensive guide to creating modern, responsive layouts with CSS Grid and Flexbox.",
+                    content: `
+                        <p>CSS Grid and Flexbox have revolutionized web layout, making complex responsive designs more accessible than ever. While they can be used together, each has its strengths and ideal use cases.</p>
+                        
+                        <h3>CSS Flexbox: One-Dimensional Layouts</h3>
+                        <p>Flexbox is designed for one-dimensional layouts—either a row or a column. It excels at:</p>
+                        <ul>
+                            <li>Distributing space along a single axis</li>
+                            <li>Aligning items within a container</li>
+                            <li>Creating flexible components that shrink or grow as needed</li>
+                            <li>Building navigation bars, card layouts, and form controls</li>
+                        </ul>
+                        
+                        <h3>CSS Grid: Two-Dimensional Layouts</h3>
+                        <p>CSS Grid is built for two-dimensional layouts—both rows and columns simultaneously. It's ideal for:</p>
+                        <ul>
+                            <li>Complete page layouts</li>
+                            <li>Complex grid-based designs</li>
+                            <li>Overlapping content</li>
+                            <li>Precise control over both axes</li>
+                        </ul>
+                        
+                        <h3>When to Use Each</h3>
+                        <p>As a general rule:</p>
+                        <ul>
+                            <li><strong>Use Flexbox</strong> for smaller-scale layouts and components</li>
+                            <li><strong>Use CSS Grid</strong> for larger-scale page layouts</li>
+                            <li><strong>Use both together</strong> when appropriate—Grid for the outer layout, Flexbox for inner components</li>
+                        </ul>
+                        
+                        <h3>Practical Examples</h3>
+                        <p>Let's look at some practical examples of each:</p>
+                        
+                        <h4>Flexbox Example: Navigation Bar</h4>
+                        <p>A responsive navigation bar that adapts to different screen sizes is a perfect use case for Flexbox. The items can be evenly spaced, centered, or aligned to one side with just a few lines of CSS.</p>
+                        
+                        <h4>Grid Example: Magazine Layout</h4>
+                        <p>A magazine-style layout with articles spanning multiple columns and rows is where CSS Grid shines. You can define the grid template and place items exactly where you want them, with full control over responsive behavior.</p>
+                        
+                        <h3>Browser Support and Fallbacks</h3>
+                        <p>Both CSS Grid and Flexbox enjoy excellent browser support in modern browsers. For older browsers, consider providing simple fallback layouts or using feature queries (@supports) to provide alternative styling.</p>
+                        
+                        <p>Mastering both CSS Grid and Flexbox will make you a more effective front-end developer and open up new creative possibilities for your designs.</p>
+                    `,
+                    featuredImage: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                    publishDate: "2023-10-05",
+                    author: "Alex Rivera",
+                    category: "CSS",
+                    tags: ["CSS", "Flexbox", "CSS Grid", "Web Design", "Responsive Design"]
+                },
+                {
+                    id: 4,
+                    title: "Building a Progressive Web App from Scratch",
+                    excerpt: "Step-by-step guide to creating a Progressive Web App that works offline and feels like a native app.",
+                    content: `
+                        <p>Progressive Web Apps (PWAs) combine the best of web and native apps. They're reliable, fast, and engaging. In this guide, we'll walk through building a PWA from scratch.</p>
+                        
+                        <h3>What Makes a PWA?</h3>
+                        <p>A Progressive Web App must meet certain criteria:</p>
+                        <ul>
+                            <li><strong>Reliable:</strong> Loads instantly and works offline or on slow networks</li>
+                            <li><strong>Fast:</strong> Responds quickly to user interactions</li>
+                            <li><strong>Engaging:</strong> Feels like a native app on mobile devices</li>
+                        </ul>
+                        
+                        <h3>Core PWA Technologies</h3>
+                        <p>Three main technologies power PWAs:</p>
+                        <ol>
+                            <li><strong>Service Workers:</strong> Scripts that run in the background, enabling offline functionality</li>
+                            <li><strong>Web App Manifest:</strong> JSON file that defines how the app appears to users</li>
+                            <li><strong>App Shell Architecture:</strong> Minimal HTML, CSS, and JavaScript needed for the user interface</li>
+                        </ol>
+                        
+                        <h3>Step-by-Step Implementation</h3>
+                        
+                        <h4>1. Create the Web App Manifest</h4>
+                        <p>The manifest.json file tells the browser about your web application and how it should behave when installed on the user's device. It includes:</p>
+                        <ul>
+                            <li>App name and short name</li>
+                            <li>Icons for different device sizes</li>
+                            <li>Theme colors</li>
+                            <li>Display mode (standalone, fullscreen, etc.)</li>
+                            <li>Start URL</li>
+                        </ul>
+                        
+                        <h4>2. Register a Service Worker</h4>
+                        <p>Service workers are the backbone of PWA functionality. They handle:</p>
+                        <ul>
+                            <li>Offline caching</li>
+                            <li>Push notifications</li>
+                            <li>Background sync</li>
+                        </ul>
+                        
+                        <h4>3. Implement App Shell</h4>
+                        <p>The app shell is the minimal UI framework required for your app. It should load instantly and be cached for repeat visits.</p>
+                        
+                        <h4>4. Add to Home Screen</h4>
+                        <p>Prompt users to add your PWA to their home screen when they've engaged with it enough.</p>
+                        
+                        <h3>Testing Your PWA</h3>
+                        <p>Use Chrome DevTools' Lighthouse audit to test your PWA implementation. It will check for:</p>
+                        <ul>
+                            <li>Page load performance</li>
+                            <li>Progressive enhancement</li>
+                            <li>Responsive design</li>
+                            <li>Offline capability</li>
+                            <li>Installability</li>
+                        </ul>
+                        
+                        <p>Building a PWA might seem complex at first, but following these steps will give you a solid foundation. The improved user experience and engagement are well worth the effort.</p>
+                    `,
+                    featuredImage: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                    publishDate: "2023-09-28",
+                    author: "Jessica Williams",
+                    category: "Web Development",
+                    tags: ["PWA", "JavaScript", "Offline", "Mobile"]
+                },
+                {
+                    id: 5,
+                    title: "The Power of JavaScript ES2023 Features",
+                    excerpt: "Exploring the latest JavaScript features and how they can improve your code quality and developer experience.",
+                    content: `
+                        <p>JavaScript continues to evolve with new features that make code more expressive, efficient, and maintainable. Let's explore the most exciting additions in ES2023 and how to use them effectively.</p>
+                        
+                        <h3>Array Method Updates</h3>
+                        <p>ES2023 brings several new array methods that make working with arrays more intuitive:</p>
+                        
+                        <h4>findLast() and findLastIndex()</h4>
+                        <p>These methods work like their counterparts but start searching from the end of the array:</p>
+                        <pre><code>const numbers = [1, 2, 3, 4, 5, 4, 3, 2, 1];
+const lastEven = numbers.findLast(num => num % 2 === 0); // Returns 2
+const lastEvenIndex = numbers.findLastIndex(num => num % 2 === 0); // Returns 7</code></pre>
+                        
+                        <h4>toSorted(), toReversed(), toSpliced(), and with()</h4>
+                        <p>These new methods return new arrays instead of modifying the original, promoting immutable patterns:</p>
+                        <pre><code>const original = [3, 1, 4, 1, 5];
+const sorted = original.toSorted(); // [1, 1, 3, 4, 5]
+const reversed = original.toReversed(); // [5, 1, 4, 1, 3]
+const spliced = original.toSpliced(1, 2, 9, 9); // [3, 9, 9, 1, 5]
+const updated = original.with(2, 10); // [3, 1, 10, 1, 5]</code></pre>
+                        
+                        <h3>Hashbang Grammar</h3>
+                        <p>Hashbang comments are now formally supported in the spec:</p>
+                        <pre><code>#!/usr/bin/env node
+console.log('Hello from a JavaScript script!');</code></pre>
+                        
+                        <h3>WeakMap and WeakSet Support for Symbols</h3>
+                        <p>WeakMap and WeakSet now accept symbols as keys, expanding their usefulness for metadata storage:</p>
+                        <pre><code>const wm = new WeakMap();
+const key = Symbol('metadata');
+const obj = {};
+wm.set(key, obj);
+console.log(wm.get(key)); // {}</code></pre>
+                        
+                        <h3>Best Practices for Adopting New Features</h3>
+                        <p>When adopting new JavaScript features:</p>
+                        <ol>
+                            <li><strong>Check browser compatibility:</strong> Use caniuse.com or MDN compatibility tables</li>
+                            <li><strong>Use transpilers wisely:</strong> Babel can polyfill many features for older browsers</li>
+                            <li><strong>Update gradually:</strong> Introduce new features in non-critical code first</li>
+                            <li><strong>Educate your team:</strong> Make sure everyone understands the new syntax</li>
+                        </ol>
+                        
+                        <h3>Looking Ahead to ES2024</h3>
+                        <p>The JavaScript language continues to evolve. Features currently in proposal stages include:</p>
+                        <ul>
+                            <li>Records and Tuples (immutable data structures)</li>
+                            <li>Pipeline operator for functional programming</li>
+                            <li>Better internationalization APIs</li>
+                            <li>Improved error handling with Error cause</li>
+                        </ul>
+                        
+                        <p>Staying up-to-date with JavaScript's evolution helps you write cleaner, more efficient code and prepares you for the future of web development.</p>
+                    `,
+                    featuredImage: "https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                    publishDate: "2023-09-20",
+                    author: "David Kim",
+                    category: "JavaScript",
+                    tags: ["JavaScript", "ES2023", "Web Development", "Programming"]
+                }
+            ],
+            
+            // Initialize the application
+            init() {
+                this.initializeState();
+                this.setupEventListeners();
+                this.renderBlogList();
+                this.setupMobileMenu();
+            },
+            
+            // Initialize application state
+            initializeState() {
+                // Load posts from data
+                this.state.posts = [...this.postsData];
+                this.state.filteredPosts = [...this.postsData];
+                
+                // Extract unique categories and tags
+                this.extractCategoriesAndTags();
+                
+                // Populate filter dropdowns
+                this.populateFilters();
+            },
+            
+            // Extract unique categories and tags from posts
+            extractCategoriesAndTags() {
+                const categories = new Set();
+                const tags = new Set();
+                
+                this.state.posts.forEach(post => {
+                    categories.add(post.category);
+                    post.tags.forEach(tag => tags.add(tag));
+                });
+                
+                this.state.categories = Array.from(categories);
+                this.state.tags = Array.from(tags);
+            },
+            
+            // Populate filter dropdowns
+            populateFilters() {
+                // Populate category filter
+                const categoryFilter = this.elements.categoryFilter;
+                categoryFilter.innerHTML = '<option value="">All Categories</option>';
+                
+                this.state.categories.forEach(category => {
+                    const option = document.createElement('option');
+                    option.value = category;
+                    option.textContent = category;
+                    categoryFilter.appendChild(option);
+                });
+                
+                // Populate tag filter
+                const tagFilter = this.elements.tagFilter;
+                tagFilter.innerHTML = '<option value="">All Tags</option>';
+                
+                this.state.tags.forEach(tag => {
+                    const option = document.createElement('option');
+                    option.value = tag;
+                    option.textContent = tag;
+                    tagFilter.appendChild(option);
+                });
+            },
+            
+            // Setup event listeners
+            setupEventListeners() {
+                // Search functionality
+                this.elements.searchInput.addEventListener('input', (e) => {
+                    this.state.searchQuery = e.target.value.trim();
+                    this.toggleSearchButton();
+                });
+                
+                this.elements.searchBtn.addEventListener('click', () => {
+                    this.applySearch();
+                });
+                
+                this.elements.searchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.applySearch();
+                    }
+                });
+                
+                // Filter functionality
+                this.elements.categoryFilter.addEventListener('change', (e) => {
+                    this.state.selectedCategory = e.target.value;
+                    this.toggleFilterButton();
+                });
+                
+                this.elements.tagFilter.addEventListener('change', (e) => {
+                    this.state.selectedTag = e.target.value;
+                    this.toggleFilterButton();
+                });
+                
+                this.elements.applyFiltersBtn.addEventListener('click', () => {
+                    this.applyFilters();
+                });
+                
+                this.elements.clearFiltersBtn.addEventListener('click', () => {
+                    this.clearFilters();
+                });
+                
+                // Navigation
+                this.elements.backToBlogBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showBlogList();
+                });
+                
+                // Comment form
+                this.elements.commentForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.submitComment();
+                });
+                
+                // Form validation
+                this.elements.commentName.addEventListener('input', () => {
+                    this.toggleSubmitButton();
+                });
+                
+                this.elements.commentText.addEventListener('input', () => {
+                    this.toggleSubmitButton();
+                });
+            },
+            
+            // Setup mobile menu
+            setupMobileMenu() {
+                this.elements.mobileMenuBtn.addEventListener('click', () => {
+                    this.elements.navLinks.classList.toggle('active');
+                });
+                
+                // Close menu when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!this.elements.mobileMenuBtn.contains(e.target) && 
+                        !this.elements.navLinks.contains(e.target)) {
+                        this.elements.navLinks.classList.remove('active');
+                    }
+                });
+            },
+            
+            // Toggle search button state
+            toggleSearchButton() {
+                const hasQuery = this.state.searchQuery.length > 0;
+                this.elements.searchBtn.disabled = !hasQuery;
+            },
+            
+            // Toggle filter button state
+            toggleFilterButton() {
+                const hasFilter = this.state.selectedCategory || this.state.selectedTag;
+                this.elements.applyFiltersBtn.disabled = !hasFilter;
+            },
+            
+            // Toggle comment submit button state
+            toggleSubmitButton() {
+                const hasName = this.elements.commentName.value.trim().length > 0;
+                const hasComment = this.elements.commentText.value.trim().length > 0;
+                this.elements.submitCommentBtn.disabled = !(hasName && hasComment);
+            },
+            
+            // Apply search
+            applySearch() {
+                if (!this.state.searchQuery) return;
+                
+                this.filterPosts();
+                this.showMessage(`Found ${this.state.filteredPosts.length} post(s) matching "${this.state.searchQuery}"`, 'success');
+            },
+            
+            // Apply filters
+            applyFilters() {
+                this.filterPosts();
+                
+                let message = 'Applied filters: ';
+                const filters = [];
+                
+                if (this.state.selectedCategory) {
+                    filters.push(`Category: ${this.state.selectedCategory}`);
+                }
+                
+                if (this.state.selectedTag) {
+                    filters.push(`Tag: ${this.state.selectedTag}`);
+                }
+                
+                message += filters.join(', ');
+                this.showMessage(message, 'success');
+            },
+            
+            // Clear all filters
+            clearFilters() {
+                this.state.searchQuery = '';
+                this.state.selectedCategory = '';
+                this.state.selectedTag = '';
+                
+                this.elements.searchInput.value = '';
+                this.elements.categoryFilter.value = '';
+                this.elements.tagFilter.value = '';
+                
+                this.state.filteredPosts = [...this.state.posts];
+                this.renderPostsGrid();
+                
+                this.toggleSearchButton();
+                this.toggleFilterButton();
+                
+                this.showMessage('All filters cleared', 'success');
+            },
+            
+            // Filter posts based on search and filters
+            filterPosts() {
+                let filtered = [...this.state.posts];
+                
+                // Apply search
+                if (this.state.searchQuery) {
+                    const query = this.state.searchQuery.toLowerCase();
+                    filtered = filtered.filter(post => 
+                        post.title.toLowerCase().includes(query) ||
+                        post.excerpt.toLowerCase().includes(query) ||
+                        post.content.toLowerCase().includes(query)
+                    );
+                }
+                
+                // Apply category filter
+                if (this.state.selectedCategory) {
+                    filtered = filtered.filter(post => 
+                        post.category === this.state.selectedCategory
+                    );
+                }
+                
+                // Apply tag filter
+                if (this.state.selectedTag) {
+                    filtered = filtered.filter(post => 
+                        post.tags.includes(this.state.selectedTag)
+                    );
+                }
+                
+                this.state.filteredPosts = filtered;
+                this.renderPostsGrid();
+            },
+            
+            // Render blog list page
+            renderBlogList() {
+                this.elements.blogListPage.style.display = 'block';
+                this.elements.postDetailPage.style.display = 'none';
+                
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                document.querySelector('.nav-link[href="index.html"]').classList.add('active');
+                
+                this.renderPostsGrid();
+            },
+            
+            // Render posts grid
+            renderPostsGrid() {
+                const postsGrid = this.elements.postsGrid;
+                
+                if (this.state.filteredPosts.length === 0) {
+                    postsGrid.innerHTML = `
+                        <div class="no-results">
+                            <div class="no-results-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h2 class="no-results-title">No posts found</h2>
+                            <p class="no-results-text">Try adjusting your search or filters to find what you're looking for.</p>
+                            <button class="reset-filters-btn" id="resetFiltersBtn">Reset All Filters</button>
+                        </div>
+                    `;
+                    
+                    // Add event listener to reset button
+                    document.getElementById('resetFiltersBtn')?.addEventListener('click', () => {
+                        this.clearFilters();
+                    });
+                    
+                    return;
+                }
+                
+                postsGrid.innerHTML = '';
+                
+                this.state.filteredPosts.forEach((post, index) => {
+                    const postElement = document.createElement('article');
+                    postElement.className = 'post-card';
+                    postElement.style.animationDelay = `${index * 0.1}s`;
+                    
+                    // Format date
+                    const formattedDate = this.formatDate(post.publishDate);
+                    
+                    // Create tags HTML
+                    const tagsHTML = post.tags.map(tag => 
+                        `<span class="post-tag">${tag}</span>`
+                    ).join('');
+                    
+                    postElement.innerHTML = `
+                        <img src="${post.featuredImage}" alt="${post.title}" class="post-image">
+                        <div class="post-content">
+                            <div class="post-meta">
+                                <span class="post-author">By ${post.author}</span>
+                                <span class="post-date">${formattedDate}</span>
+                            </div>
+                            <span class="post-category">${post.category}</span>
+                            <h3 class="post-title">${post.title}</h3>
+                            <p class="post-excerpt">${post.excerpt}</p>
+                            <div class="post-tags">
+                                ${tagsHTML}
+                            </div>
+                            <button class="read-more-btn" data-id="${post.id}">
+                                Read More <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    `;
+                    
+                    postsGrid.appendChild(postElement);
+                });
+                
+                // Add event listeners to "Read More" buttons
+                document.querySelectorAll('.read-more-btn').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const postId = parseInt(e.target.closest('.read-more-btn').dataset.id);
+                        this.showPostDetail(postId);
+                    });
+                });
+            },
+            
+            // Show single post detail
+            showPostDetail(postId) {
+                const post = this.state.posts.find(p => p.id === postId);
+                
+                if (!post) {
+                    this.showMessage('Post not found', 'error');
+                    return;
+                }
+                
+                this.state.currentPostId = postId;
+                
+                // Switch to post detail view
+                this.elements.blogListPage.style.display = 'none';
+                this.elements.postDetailPage.style.display = 'block';
+                
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                
+                // Render post content
+                this.renderPostDetail(post);
+                
+                // Render comments for this post
+                this.renderComments();
+                
+                // Reset comment form
+                this.elements.commentForm.reset();
+                this.toggleSubmitButton();
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            },
+            
+            // Render post detail
+            renderPostDetail(post) {
+                // Format date
+                const formattedDate = this.formatDate(post.publishDate);
+                
+                // Create tags HTML
+                const tagsHTML = post.tags.map(tag => 
+                    `<span class="post-tag">${tag}</span>`
+                ).join('');
+                
+                this.elements.postDetail.innerHTML = `
+                    <img src="${post.featuredImage}" alt="${post.title}" class="post-detail-image">
+                    <div class="post-detail-content">
+                        <div class="post-detail-header">
+                            <h1 class="post-detail-title">${post.title}</h1>
+                            <div class="post-detail-meta">
+                                <span><strong>Author:</strong> ${post.author}</span>
+                                <span><strong>Published:</strong> ${formattedDate}</span>
+                                <span><strong>Category:</strong> ${post.category}</span>
+                            </div>
+                            <div class="post-tags">
+                                ${tagsHTML}
+                            </div>
+                        </div>
+                        <div class="post-detail-body">
+                            ${post.content}
+                        </div>
+                    </div>
+                `;
+            },
+            
+            // Show blog list
+            showBlogList() {
+                this.renderBlogList();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            },
+            
+            // Submit a new comment
+            submitComment() {
+                const name = this.elements.commentName.value.trim();
+                const email = this.elements.commentEmail.value.trim();
+                const text = this.elements.commentText.value.trim();
+                
+                if (!name || !text) {
+                    this.showMessage('Please fill in all required fields', 'error');
+                    return;
+                }
+                
+                const newComment = {
+                    id: Date.now(), // Simple unique ID
+                    postId: this.state.currentPostId,
+                    name: name,
+                    email: email,
+                    text: text,
+                    date: new Date().toISOString()
+                };
+                
+                // Add to comments array
+                this.state.comments.push(newComment);
+                
+                // Save to localStorage
+                this.saveComments();
+                
+                // Render updated comments
+                this.renderComments();
+                
+                // Reset form
+                this.elements.commentForm.reset();
+                this.toggleSubmitButton();
+                
+                // Show success message
+                this.showMessage('Comment added successfully!', 'success');
+                
+                // Scroll to comments
+                document.getElementById('commentsSection').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            },
+            
+            // Delete a comment
+            deleteComment(commentId) {
+                if (!confirm('Are you sure you want to delete this comment?')) {
+                    return;
+                }
+                
+                // Remove comment from array
+                this.state.comments = this.state.comments.filter(comment => comment.id !== commentId);
+                
+                // Save to localStorage
+                this.saveComments();
+                
+                // Re-render comments
+                this.renderComments();
+                
+                // Show success message
+                this.showMessage('Comment deleted successfully', 'success');
+            },
+            
+            // Render comments for current post
+            renderComments() {
+                const commentsList = this.elements.commentsList;
+                const postComments = this.state.comments.filter(
+                    comment => comment.postId === this.state.currentPostId
+                );
+                
+                if (postComments.length === 0) {
+                    commentsList.innerHTML = `
+                        <div class="no-comments">
+                            <p>No comments yet. Be the first to share your thoughts!</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Sort comments by date (newest first)
+                postComments.sort((a, b) => new Date(b.date) - new Date(a.date));
+                
+                commentsList.innerHTML = '';
+                
+                postComments.forEach(comment => {
+                    const commentElement = document.createElement('div');
+                    commentElement.className = 'comment';
+                    
+                    // Format date
+                    const formattedDate = this.formatDate(comment.date);
+                    
+                    commentElement.innerHTML = `
+                        <div class="comment-header">
+                            <div>
+                                <div class="comment-author">${comment.name}</div>
+                                ${comment.email ? `<div style="font-size: 0.9rem; color: #666;">${comment.email}</div>` : ''}
+                            </div>
+                            <div class="comment-date">${formattedDate}</div>
+                        </div>
+                        <div class="comment-body">${comment.text}</div>
+                        <div class="comment-actions">
+                            <button class="delete-comment-btn" data-id="${comment.id}">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    `;
+                    
+                    commentsList.appendChild(commentElement);
+                });
+                
+                // Add event listeners to delete buttons
+                document.querySelectorAll('.delete-comment-btn').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const commentId = parseInt(e.target.closest('.delete-comment-btn').dataset.id);
+                        this.deleteComment(commentId);
+                    });
+                });
+            },
+            
+            // Save comments to localStorage
+            saveComments() {
+                localStorage.setItem('blogComments', JSON.stringify(this.state.comments));
+            },
+            
+            // Format date
+            formatDate(dateString) {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+            },
+            
+            // Show message to user
+            showMessage(text, type = 'info') {
+                // Remove any existing messages
+                const existingMessages = this.elements.messagesContainer.querySelectorAll('.message');
+                existingMessages.forEach(msg => msg.remove());
+                
+                // Create new message
+                const message = document.createElement('div');
+                message.className = `message message-${type}`;
+                
+                const icon = type === 'success' ? 'check-circle' : 
+                             type === 'error' ? 'exclamation-circle' : 
+                             type === 'warning' ? 'exclamation-triangle' : 'info-circle';
+                
+                message.innerHTML = `
+                    <i class="fas fa-${icon} message-icon"></i>
+                    <span>${text}</span>
+                `;
+                
+                this.elements.messagesContainer.appendChild(message);
+                
+                // Auto-remove after 5 seconds
+                setTimeout(() => {
+                    if (message.parentNode) {
+                        message.remove();
+                    }
+                }, 5000);
+            }
+        };
+        
+        // Initialize the application when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            blogApp.init();
+        });
+    </script>
+</body>
+</html>
